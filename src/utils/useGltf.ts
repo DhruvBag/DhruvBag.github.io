@@ -2,11 +2,12 @@ import { useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import type { WebGLRenderer } from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { asset } from './asset';
 
 let ktx2: KTX2Loader | null = null;
 
 function getKtx2(gl: WebGLRenderer): KTX2Loader {
-  if (!ktx2) ktx2 = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl);
+  if (!ktx2) ktx2 = new KTX2Loader().setTranscoderPath(asset('basis/')).detectSupport(gl);
   return ktx2;
 }
 

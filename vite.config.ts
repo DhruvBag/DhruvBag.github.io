@@ -5,7 +5,20 @@ import { assetManifest } from './vite-plugins/assetManifest.js';
 import { basisTranscoder } from './vite-plugins/basisTranscoder.js';
 import { seoFromContent } from './vite-plugins/seoFromContent.js';
 
+// Minimal typing for the one env read below (the config isn't compiled with @types/node).
+declare const process: { env: Record<string, string | undefined> };
+
+/**
+ * Public base path. "/" locally and for a <user>.github.io repo; "/<repo>/" for a project
+ * site. The GitHub Pages workflow sets VITE_BASE_PATH — the only place it's defined.
+ */
+function basePath(): string {
+  const raw = process.env.VITE_BASE_PATH?.trim() || '/';
+  return `/${raw.replace(/^\/+|\/+$/g, '')}/`.replace(/\/+/g, '/');
+}
+
 export default defineConfig({
+  base: basePath(),
   plugins: [react(), tailwindcss(), assetManifest(), basisTranscoder(), seoFromContent()],
   build: {
     target: 'es2022',

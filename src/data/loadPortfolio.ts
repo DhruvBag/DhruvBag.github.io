@@ -1,7 +1,10 @@
 import type { z } from 'zod';
 import { portfolioSchema, referenceIssues, type Portfolio } from './schema';
+import { withBasePaths } from './basePaths';
+import { asset } from '../utils/asset';
 
-export const PORTFOLIO_URL = '/data/portfolio.json';
+/** Site-relative path of the content file (resolved against the base path when fetched). */
+export const PORTFOLIO_PATH = '/data/portfolio.json';
 
 export interface PortfolioIssue {
   /** Human-readable field path, e.g. `projects[2].marker.district`. */
@@ -46,7 +49,9 @@ export function parsePortfolio(raw: unknown): LoadResult {
   return { ok: false, title: 'portfolio.json has invalid fields', issues };
 }
 
-export async function loadPortfolio(url: string = PORTFOLIO_URL): Promise<LoadResult> {
+/** Fetch, parse and validate the content file; local paths in it get the site's base path. */
+export async function loadPortfolio(path: string = PORTFOLIO_PATH): Promise<LoadResult> {
+  const url = asset(path);
   let res: Response;
   try {
     // Default caching so the <link rel="preload"> in index.html is reused.
@@ -85,5 +90,6 @@ export async function loadPortfolio(url: string = PORTFOLIO_URL): Promise<LoadRe
     };
   }
 
-  return parsePortfolio(raw);
+  const result = parsePortfolio(raw);
+  return result.ok ? { ok: true, data: withBasePaths(result.data) } : result;
 }

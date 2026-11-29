@@ -1,9 +1,15 @@
 import type { Portfolio } from '../data/schema';
 import { existingAsset } from '../data/assets';
 
+/**
+ * Fill a meta tag if the build didn't already. Tags baked in at build time
+ * (vite-plugins/seoFromContent.js) win: they can hold absolute URLs (og:image with
+ * SITE_URL) that the browser-side content doesn't know about.
+ */
 function setMeta(attr: 'name' | 'property', key: string, content: string | undefined) {
   if (!content) return;
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (el?.content) return;
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);

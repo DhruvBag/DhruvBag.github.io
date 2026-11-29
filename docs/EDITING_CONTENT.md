@@ -161,7 +161,7 @@ Always `1`.
 | `ogImage`     |          | Social preview image (1200 × 630).        |
 | `favicon`     |          | Tab icon (PNG or SVG).                    |
 
-These are written into the HTML when the site is built, so link previews work without JavaScript. Set the `SITE_URL` environment variable on your host (for example `https://yourname.dev`) to get full-URL preview images.
+These are written into the HTML when the site is built, so link previews work without JavaScript. On GitHub Pages the deploy workflow sets `SITE_URL` for you, so preview images get full URLs.
 
 ### `profile`
 

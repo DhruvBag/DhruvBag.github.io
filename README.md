@@ -46,7 +46,7 @@ The repo's `.npmrc` pins the public npm registry, so installs work even if your 
 - **Everything is generated from the JSON:** the road graph, buildings, props, district looks, mission markers ([`src/data/missions.ts`](src/data/missions.ts)) and billboards come from a deterministic layout ([`src/world/layout.ts`](src/world/layout.ts)) shared by the 3D world, minimap, full map and GPS (A* over the road graph).
 - **Two experiences, code-split:** the 3D city (`src/Game.tsx`) and Recruiter Mode (`src/recruiter/`) are lazy chunks. `/simple`, browsers without WebGL and `prefers-reduced-motion` get Recruiter Mode and never download three.js, Rapier or any 3D code. Overlays (mission card, map, phone, stats, pause) load on first use.
 - **Missing assets are skipped:** a build plugin publishes `/asset-manifest.json` listing `public/`, so optional files named in the JSON (portrait, models, media, résumé, sounds) are only requested if they exist.
-- **SEO:** title, description, Open Graph / Twitter tags, JSON-LD and a `<noscript>` summary are written into `index.html` at build time from the JSON ([`vite-plugins/seoFromContent.js`](vite-plugins/seoFromContent.js)). Set `SITE_URL` for absolute preview URLs.
+- **SEO:** title, description, Open Graph / Twitter tags, JSON-LD and a `<noscript>` summary are written into `index.html` at build time from the JSON ([`vite-plugins/seoFromContent.js`](vite-plugins/seoFromContent.js)). Set `SITE_URL` (the site's origin) for absolute preview URLs; the deploy workflow sets it.
 
 ```
 src/
@@ -74,11 +74,41 @@ scripts/         optimize-models.sh
 
 ## Deploying
 
-The build output is a static site in `dist/`.
+The site is a static build in `dist/`. It deploys to **GitHub Pages** automatically: every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which validates the content, builds and publishes.
 
-**Vercel:** import the repository; [`vercel.json`](vercel.json) sets the build, SPA rewrites (so `/simple` works) and caching (hashed assets cached for a year, `portfolio.json` revalidated on every visit). Optionally set `SITE_URL` in the project's environment variables.
+**Live URL:** https://dhruvbag.github.io/ (the repo must be named `DhruvBag.github.io` for this root URL).
 
-**Netlify or any static host:** build command `npm run build`, publish directory `dist`, and rewrite unknown paths to `/index.html` (on Netlify: a `/* /index.html 200` redirect).
+### One-time setup
+
+1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. The repo must be **public** (GitHub Pages on the free plan).
+3. **Base path:** set once, as `BASE_PATH` at the top of the workflow. Use `/` for a `<username>.github.io` repo; for any other repo name use `/<repo>/` (the site is then at `https://<username>.github.io/<repo>/`). Everything else — asset URLs, `/simple`, meta tags — follows from it.
+
+To watch a deploy, open the repo's **Actions** tab → "Deploy to GitHub Pages". The page URL is shown on the finished run's deploy job.
+
+### Updating my site
+
+1. Edit `public/data/portfolio.json` and/or add files under `public/` (see [docs/EDITING_CONTENT.md](docs/EDITING_CONTENT.md)).
+2. Commit and push to `main`.
+3. The site updates in about 2 minutes.
+
+The build fails safely: before building, CI checks `portfolio.json` against the schema (`npm run validate:content`, which you can also run locally). If the file is invalid, the deploy stops, the live site stays on the last good version, and the failed run lists the bad fields.
+
+### Troubleshooting
+
+| Symptom                                                          | Cause and fix                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Blank page, or 404s for `.js` / `.css` files                     | Wrong base path. `BASE_PATH` in the workflow must match the URL: `/` for `<username>.github.io`, `/<repo>/` otherwise.                                                                                                                                                                     |
+| A model, image or sound doesn't load                             | The path in `portfolio.json` must start with `/` and match the file name exactly (case-sensitive). Paths are prefixed with the base automatically — never include the repo name yourself. Git LFS files don't work on Pages; commit assets normally (run `npm run optimize:models` first). |
+| 404 when refreshing `/simple`                                    | `dist/404.html` is missing. It's created by `scripts/postbuild.mjs` as part of `npm run build`.                                                                                                                                                                                            |
+| The old version still shows                                      | Pages' CDN caches for a few minutes. Hard refresh (Cmd/Ctrl + Shift + R) or wait.                                                                                                                                                                                                          |
+| Deploy job fails with a permissions or "Pages not enabled" error | Settings → Pages → Source isn't set to **GitHub Actions**, or the repo is private.                                                                                                                                                                                                         |
+
+### Other hosts
+
+**Vercel:** import the repository; [`vercel.json`](vercel.json) sets the build, rewrites and caching. Optionally set `SITE_URL` (the site's origin) for absolute link-preview URLs.
+
+**Netlify or any static host:** build command `npm run build`, publish directory `dist`; unknown paths are handled by the generated `404.html`, or add a `/* /index.html 200` rewrite.
 
 ## Credits and licences
 

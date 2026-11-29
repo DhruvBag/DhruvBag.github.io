@@ -1,5 +1,11 @@
-node_modules
-dist
+node_modules/
+dist/
 *.local
 .DS_Store
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp

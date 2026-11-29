@@ -5,11 +5,13 @@
  * If the manifest can't be loaded, everything is assumed to exist (old behaviour).
  */
 
+import { asset, stripBase } from '../utils/asset';
+
 let manifest: Set<string> | null = null;
 
 export async function loadAssetManifest(): Promise<void> {
   try {
-    const res = await fetch('/asset-manifest.json');
+    const res = await fetch(asset('asset-manifest.json'));
     if (!res.ok) return;
     const list: unknown = await res.json();
     if (Array.isArray(list))
@@ -24,7 +26,10 @@ export function assetExists(path: string | undefined | null): path is string {
   if (!path) return false;
   if (!path.startsWith('/') || path.startsWith('//')) return true;
   if (!manifest) return true;
-  return manifest.has(decodeURI(path.split(/[?#]/)[0] ?? path));
+  // The manifest lists files relative to public/ ("/models/car.glb"); paths in the app
+  // already carry the base ("/portfolio/models/car.glb"), so strip it before looking up.
+  const clean = decodeURI(path.split(/[?#]/)[0] ?? path);
+  return manifest.has(stripBase(clean));
 }
 
 /** Returns the path if the asset exists, otherwise undefined. */

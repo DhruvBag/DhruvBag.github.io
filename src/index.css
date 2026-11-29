@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/* --theme-* values are overwritten at runtime from portfolio.json → theme (src/ui/applyTheme.ts). */
+:root {
+  --theme-primary: #ff4fa3;
+  --theme-secondary: #3ddcff;
+  --theme-accent: #ffb547;
+  --theme-bg: #0b0b14;
+  --theme-text: #ffffff;
+  --theme-font-heading: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  --theme-font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Tailwind utilities: bg-primary, text-secondary, font-heading, … */
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-accent: var(--theme-accent);
+  --color-bg: var(--theme-bg);
+  --color-fg: var(--theme-text);
+  --font-heading: var(--theme-font-heading);
+  --font-body: var(--theme-font-body);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.game-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Loading-screen artwork: slow pan and zoom. */
+@keyframes kenburns {
+  from {
+    transform: scale(1.05) translate(0, 0);
+  }
+  to {
+    transform: scale(1.18) translate(-2%, -1.5%);
+  }
+}
+.kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .fade-in {
+    animation: none;
+  }
+}

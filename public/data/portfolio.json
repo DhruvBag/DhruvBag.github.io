@@ -1,0 +1,401 @@
+{
+  "$schemaVersion": 1,
+  "meta": {
+    "siteTitle": "Dhruv Bagrecha — Backend Engineer",
+    "description": "Backend engineer building distributed systems, LLM-powered content pipelines and data platforms. Explore my work in an open-world city.",
+    "ogImage": "/images/og.jpg",
+    "favicon": "/favicon.png"
+  },
+  "profile": {
+    "name": "Dhruv Bagrecha",
+    "title": "Backend Engineer · Software Engineer 2 @ Wishlink",
+    "tagline": "Distributed systems, LLM-powered content pipelines, data platforms.",
+    "location": "Gurugram, India",
+    "avatarModel": "/models/player.glb",
+    "portrait": "/images/portrait.png",
+    "resumeUrl": "/files/resume.pdf",
+    "bio": "Backend engineer at Wishlink, scaling a brand–creator collaboration platform used by 100K+ creators and 100+ brands. I build LLM-based content QC, real-time messaging and data pipelines. IIT Delhi graduate."
+  },
+  "contact": [
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "bagrechadhruv@gmail.com",
+      "url": "mailto:bagrechadhruv@gmail.com",
+      "icon": "mail"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/dhruvbagrecha",
+      "url": "https://linkedin.com/in/dhruvbagrecha",
+      "icon": "linkedin"
+    }
+  ],
+  "districts": [
+    {
+      "id": "education",
+      "name": "University Heights",
+      "section": "education",
+      "position": [-60, 0, -40],
+      "radius": 25,
+      "themeColor": "#4FD1C5",
+      "blipIcon": "graduation-cap",
+      "description": "IIT Delhi — where it all started."
+    },
+    {
+      "id": "work",
+      "name": "Downtown",
+      "section": "experience",
+      "position": [0, 0, -70],
+      "radius": 30,
+      "themeColor": "#F6AD55",
+      "blipIcon": "briefcase",
+      "description": "Wishlink HQ and ACHNET — where I've worked."
+    },
+    {
+      "id": "projects",
+      "name": "The Docks",
+      "section": "projects",
+      "position": [60, 0, -20],
+      "radius": 30,
+      "themeColor": "#F687B3",
+      "blipIcon": "wrench",
+      "description": "Things I've built."
+    },
+    {
+      "id": "skills",
+      "name": "Muscle Beach",
+      "section": "skills",
+      "position": [0, 0, 50],
+      "radius": 25,
+      "themeColor": "#9F7AEA",
+      "blipIcon": "dumbbell",
+      "description": "My stats."
+    },
+    {
+      "id": "contact",
+      "name": "Ocean Drive Pier",
+      "section": "contact",
+      "position": [70, 0, 60],
+      "radius": 15,
+      "themeColor": "#63B3ED",
+      "blipIcon": "phone",
+      "description": "Get in touch."
+    }
+  ],
+  "education": [
+    {
+      "id": "iitd",
+      "institution": "Indian Institute of Technology (IIT) Delhi",
+      "degree": "B.Tech, Textile Engineering",
+      "start": "",
+      "end": "",
+      "grade": "CGPA 8.54",
+      "highlights": [],
+      "marker": { "district": "education", "offset": [0, 0, 0] }
+    }
+  ],
+  "experience": [
+    {
+      "id": "wishlink",
+      "company": "Wishlink",
+      "role": "Software Engineer 2",
+      "start": "2025-05",
+      "end": "present",
+      "location": "Gurugram, India",
+      "logo": "/images/logos/wishlink.png",
+      "summary": "Scaling the Brand Collaboration Platform: 100K+ creators, 100+ brands, INR 45Cr+ GMV.",
+      "highlights": [
+        "Scaled the Brand Collaboration Platform to 100K+ creators and 100+ brands, with self-serve tools for campaign execution, creator discovery, communication, approvals and performance tracking (INR 45Cr+ GMV).",
+        "Built an LLM-based Content & Script QC platform evaluating 30K+ reels/drafts per day against per-brand compliance rules, cutting manual review turnaround 10x via auto-approval.",
+        "Shipped real-time creator chat on Django Channels, Redis and WebSockets: 50K+ messages/day, 500+ concurrent connections at peak.",
+        "Built Spark/Databricks ETL and event-ingestion pipelines processing 1.3M+ events/day, unifying reporting across 4 enterprise platforms.",
+        "Delivered personalized engagement via FCM and Periskope (4K+ notifications/day), moving key creator workflows off WhatsApp.",
+        "Fixed attribution inconsistencies across Singular and Google Analytics, added Grafana monitoring and alerting, and mentored junior engineers."
+      ],
+      "tech": [
+        "Python",
+        "Django",
+        "Django Channels",
+        "Redis",
+        "WebSockets",
+        "PostgreSQL",
+        "CockroachDB",
+        "Celery",
+        "RabbitMQ",
+        "Apache Spark",
+        "Databricks",
+        "Firebase",
+        "Grafana",
+        "LLMs"
+      ],
+      "marker": { "district": "work", "offset": [-8, 0, 0] }
+    },
+    {
+      "id": "achnet",
+      "company": "ACHNET",
+      "role": "Software Engineer",
+      "start": "2023-10",
+      "end": "2025-04",
+      "location": "Remote",
+      "logo": "/images/logos/achnet.png",
+      "summary": "Built a Business Teams platform and AI-powered hiring tools.",
+      "highlights": [
+        "Built a Business Teams platform with 30+ REST APIs, notification workflows and React interfaces; cut code duplication 40% with reusable components.",
+        "Migrated from MVC N-layer to Honeycomb architecture and tuned MongoDB/Elasticsearch: 50% faster app, 30% lower retrieval latency.",
+        "Led media storage migration from MongoDB GridFS to Azure Blob Storage with automated pipelines, improving read/write performance 25%.",
+        "Developed AI hiring tools: LLM-generated assessments with distributed throttling, WebRTC interview recording, and FFmpeg + ML evaluation pipelines."
+      ],
+      "tech": [
+        "C#",
+        ".NET",
+        "React",
+        "TypeScript",
+        "MongoDB",
+        "Elasticsearch",
+        "Azure Blob Storage",
+        "WebRTC",
+        "FFmpeg",
+        "LLMs"
+      ],
+      "marker": { "district": "work", "offset": [8, 0, 0] }
+    }
+  ],
+  "projects": [
+    {
+      "id": "content-qc",
+      "name": "Content & Script QC Platform",
+      "missionTitle": "Quality Control",
+      "summary": "LLM-powered compliance checks for creator reels and scripts at Wishlink.",
+      "description": "A branching compliance-rule engine that checks 30K+ creator reels and drafts per day against per-brand rules (logo presence, product-tag matching, guidelines) on top of VideoLens video analysis. Includes a two-pass LLM script evaluator with a confidence-verification step, and collates feedback from admins, brands and Google Docs.",
+      "problem": "Manual review of creator content was slow and did not scale with campaign volume.",
+      "impact": "10x faster review turnaround via automated auto-approval.",
+      "tech": ["Python", "Django", "LLMs", "VideoLens"],
+      "media": [],
+      "links": [],
+      "featured": true,
+      "billboard": true,
+      "marker": { "district": "projects", "offset": [-12, 0, -6] }
+    },
+    {
+      "id": "collab-chat",
+      "name": "Real-time Creator Chat",
+      "missionTitle": "Radio Silence",
+      "summary": "WebSocket messaging between creators, brands and admins.",
+      "description": "Real-time communication infrastructure built on Django Channels, Redis and WebSockets, which moved key creator workflows off WhatsApp and into the platform.",
+      "problem": "Creator–brand communication was scattered across WhatsApp.",
+      "impact": "50K+ messages/day, 500+ concurrent connections at peak.",
+      "tech": ["Django Channels", "Redis", "WebSockets"],
+      "media": [],
+      "links": [],
+      "featured": true,
+      "billboard": true,
+      "marker": { "district": "projects", "offset": [0, 0, -10] }
+    },
+    {
+      "id": "data-pipelines",
+      "name": "Event & Analytics Pipelines",
+      "missionTitle": "Follow the Money",
+      "summary": "Spark/Databricks ETL powering brand-facing attribution and funnel analytics.",
+      "description": "ETL and event-ingestion pipelines that unify data from WebEngage, Plotline and 4 enterprise platforms into sales attribution, content performance and campaign funnel reporting.",
+      "problem": "Reporting was fragmented across multiple platforms with inconsistent attribution.",
+      "impact": "1.3M+ events/day processed; unified reporting across 4 platforms.",
+      "tech": ["Apache Spark", "Databricks", "Celery", "RabbitMQ", "PostgreSQL", "CockroachDB"],
+      "media": [],
+      "links": [],
+      "featured": true,
+      "billboard": true,
+      "marker": { "district": "projects", "offset": [12, 0, -6] }
+    },
+    {
+      "id": "ai-hiring",
+      "name": "AI-powered Hiring Suite",
+      "missionTitle": "The Interview",
+      "summary": "LLM assessments, recorded interviews and automated candidate evaluation at ACHNET.",
+      "description": "LLM-based assessment generation with distributed request throttling, WebRTC-based interview recording, and automated candidate evaluation pipelines using FFmpeg and ML services.",
+      "problem": "Hiring assessments and interview evaluation were manual and slow.",
+      "impact": "25% better system responsiveness.",
+      "tech": ["LLMs", "WebRTC", "FFmpeg", "C#"],
+      "media": [],
+      "links": [],
+      "featured": true,
+      "billboard": true,
+      "marker": { "district": "projects", "offset": [-12, 0, 8] }
+    },
+    {
+      "id": "file-diff-uploader",
+      "name": "File Diff Uploader",
+      "missionTitle": "Special Delivery",
+      "summary": "Uploads only the changed bytes of files up to 1.3 TB.",
+      "description": "A .NET MAUI app that diff-uploads files into a MongoDB GridFS bucket through REST APIs (honeycomb architecture), sending only the delta computed with rolling-hash and SHA256 hashing. Chunking, deduplication and sync techniques adapted from Git, Nextcloud, ownCloud and Syncthing.",
+      "problem": "Re-uploading huge files in full wastes time and bandwidth.",
+      "impact": "Delta-only transfers for files up to 1.3 TB.",
+      "tech": [".NET MAUI", "C#", "MongoDB GridFS", "REST APIs"],
+      "media": [],
+      "links": [],
+      "featured": true,
+      "billboard": true,
+      "marker": { "district": "projects", "offset": [12, 0, 8] }
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        { "name": "Python", "level": 9 },
+        { "name": "C#", "level": 8 },
+        { "name": "TypeScript", "level": 7 },
+        { "name": "SQL", "level": 8 },
+        { "name": "Java", "level": 6 }
+      ]
+    },
+    {
+      "category": "Backend & Distributed Systems",
+      "items": [
+        { "name": "Django / DRF", "level": 9 },
+        { "name": "Celery & RabbitMQ", "level": 8 },
+        { "name": "WebSockets / Django Channels", "level": 8 },
+        { "name": "Redis", "level": 8 },
+        { "name": "REST APIs", "level": 9 }
+      ]
+    },
+    {
+      "category": "Data Engineering",
+      "items": [
+        { "name": "Apache Spark", "level": 7 },
+        { "name": "Databricks", "level": 7 },
+        { "name": "ETL Pipelines", "level": 8 },
+        { "name": "Event Processing", "level": 8 }
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        { "name": "PostgreSQL", "level": 8 },
+        { "name": "MongoDB", "level": 8 },
+        { "name": "CockroachDB", "level": 7 },
+        { "name": "Elasticsearch", "level": 7 }
+      ]
+    },
+    {
+      "category": "Cloud & Infra",
+      "items": [
+        { "name": "Docker", "level": 7 },
+        { "name": "Linux", "level": 7 },
+        { "name": "Firebase", "level": 7 },
+        { "name": "Grafana", "level": 7 },
+        { "name": "Azure Blob Storage", "level": 7 }
+      ]
+    },
+    {
+      "category": "Architecture",
+      "items": [
+        { "name": "Distributed Systems", "level": 8 },
+        { "name": "Event-Driven Architecture", "level": 8 },
+        { "name": "Microservices", "level": 7 }
+      ]
+    }
+  ],
+  "stats": {
+    "wantedLevel": 5,
+    "wantedLabel": "Wanted by recruiters",
+    "customStats": [
+      { "label": "Creators on platform", "value": "100K+" },
+      { "label": "Reels QC'd per day", "value": "30K+" },
+      { "label": "Events processed per day", "value": "1.3M+" },
+      { "label": "Chat messages per day", "value": "50K+" },
+      { "label": "Review time cut", "value": "10x" }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "npc-1",
+      "name": "Street Vendor",
+      "model": "/models/npc-1.glb",
+      "position": [5, 0, -60],
+      "dialogue": [
+        "You looking for Dhruv? He's in that tower, building chat systems.",
+        "50K messages a day, they say. Busy guy."
+      ]
+    },
+    {
+      "id": "npc-2",
+      "name": "Dock Worker",
+      "model": "/models/npc-2.glb",
+      "position": [55, 0, -10],
+      "dialogue": [
+        "These containers? Every one's a project he shipped.",
+        "Check the billboards if you don't believe me."
+      ]
+    }
+  ],
+  "collectibles": [
+    {
+      "id": "col-cgpa",
+      "name": "IIT Delhi Report Card",
+      "description": "Graduated from IIT Delhi with a CGPA of 8.54.",
+      "position": [-70, 1, -30]
+    },
+    {
+      "id": "col-latency",
+      "name": "Speed Boost",
+      "description": "Made an app 50% faster with an architecture migration at ACHNET.",
+      "position": [40, 1, 70]
+    },
+    {
+      "id": "col-gmv",
+      "name": "Golden Ledger",
+      "description": "Helped scale a platform driving INR 45Cr+ GMV.",
+      "position": [-20, 1, 20]
+    }
+  ],
+  "vehicles": [{ "id": "car-1", "model": "/models/car.glb", "spawn": [0, 0, 0], "rotationY": 0 }],
+  "radio": [
+    { "id": "lofi", "name": "Lo-Fi FM", "tracks": ["/audio/lofi-1.mp3"] },
+    { "id": "talk", "name": "Dhruv Talk Radio", "tracks": ["/audio/intro.mp3"] }
+  ],
+  "loadingScreen": {
+    "artwork": ["/images/loading-1.jpg"],
+    "tips": [
+      "Tip: Press M to open the map.",
+      "Tip: Press the up arrow to open your phone.",
+      "Tip: Look for collectibles hidden around the city.",
+      "Tip: Head to The Docks to see what Dhruv has built.",
+      "Tip: Press Tab to see Dhruv's stats."
+    ]
+  },
+  "ui": {
+    "missionPassedText": "MISSION PASSED",
+    "missionPassedSubtext": "+1 Respect",
+    "recruiterModeLabel": "Skip to simple view",
+    "controlsHint": "WASD / Arrows to move · Shift to run · E to interact · M map · ↑ phone"
+  },
+  "world": {
+    "spawnPoint": [0, 0, 10],
+    "spawnRotationY": 0,
+    "timeOfDay": "sunset",
+    "dayNightCycle": false,
+    "cycleMinutes": 10,
+    "fogColor": "#F4A27A",
+    "fogDensity": 0.008,
+    "worldSize": 200,
+    "minimapImage": "/images/minimap.png"
+  },
+  "theme": {
+    "primary": "#FF4FA3",
+    "secondary": "#3DDCFF",
+    "accent": "#FFB547",
+    "background": "#0B0B14",
+    "text": "#FFFFFF",
+    "headingFont": "Anton",
+    "bodyFont": "Inter"
+  },
+  "settings": {
+    "defaultQuality": "auto",
+    "enableSound": true,
+    "defaultVolume": 0.6,
+    "enablePostProcessing": true,
+    "showFps": false
+  }
+}

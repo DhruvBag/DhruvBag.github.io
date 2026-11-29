@@ -8,7 +8,7 @@ import prettier from 'eslint-config-prettier';
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
   {
-    files: ['vite-plugins/**/*.js'],
+    files: ['vite-plugins/**/*.js', 'scripts/**/*.mjs'],
     extends: [js.configs.recommended, prettier],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.node },
   },

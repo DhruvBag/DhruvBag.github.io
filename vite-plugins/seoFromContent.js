@@ -1,6 +1,7 @@
 // Bakes SEO tags into index.html from public/data/portfolio.json at build/dev time, so
 // crawlers and link previews see real content without running JavaScript.
-// Optional: set SITE_URL (e.g. https://dhruv.dev) to get absolute og:url / og:image URLs.
+// Optional: set SITE_URL to the site's origin (e.g. https://dhruvbag.github.io) for absolute
+// og:url / og:image URLs; the base path is appended automatically.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,10 +15,12 @@ const esc = (s) =>
 /** @returns {import('vite').Plugin} */
 export function seoFromContent() {
   let publicDir = '';
+  let base = '/';
   return {
     name: 'seo-from-content',
     configResolved(config) {
       publicDir = config.publicDir;
+      base = config.base;
     },
     transformIndexHtml(html) {
       let data;
@@ -31,7 +34,9 @@ export function seoFromContent() {
       const site = (process.env.SITE_URL ?? '').replace(/\/+$/, '');
       const exists = (p) =>
         typeof p === 'string' && p.startsWith('/') && existsSync(join(publicDir, p));
-      const abs = (p) => (site && p.startsWith('/') ? site + p : p);
+      // Site paths from the JSON ("/images/og.jpg") → under the base ("/portfolio/images/og.jpg").
+      const withBase = (p) => (p.startsWith('/') ? base + p.slice(1) : p);
+      const abs = (p) => (site ? site + withBase(p) : withBase(p));
 
       const title = meta.siteTitle ?? profile.name ?? 'Portfolio';
       const description = meta.description ?? profile.tagline ?? '';
@@ -40,7 +45,7 @@ export function seoFromContent() {
         `<meta property="og:type" content="website" />`,
         `<meta property="og:title" content="${esc(title)}" />`,
         `<meta property="og:description" content="${esc(description)}" />`,
-        site ? `<meta property="og:url" content="${esc(site + '/')}" />` : '',
+        site ? `<meta property="og:url" content="${esc(site + base)}" />` : '',
         exists(meta.ogImage)
           ? `<meta property="og:image" content="${esc(abs(meta.ogImage))}" />`
           : '',
@@ -49,7 +54,7 @@ export function seoFromContent() {
           ? `<meta name="theme-color" content="${esc(data.theme.background)}" />`
           : '',
         exists(meta.favicon)
-          ? `<link rel="icon" href="${esc(meta.favicon)}" />`
+          ? `<link rel="icon" href="${esc(withBase(meta.favicon))}" />`
           : '<link rel="icon" href="data:," />',
       ].filter(Boolean);
 

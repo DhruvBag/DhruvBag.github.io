@@ -59,7 +59,9 @@ export default function Game() {
         <AssetProgressReporter />
         <AutoQuality />
         <Suspense fallback={null}>
-          <Physics gravity={[0, -9.81, 0]}>
+          {/* One physics step per rendered frame: the kinematic controllers read the body's
+              position every frame, and a fixed step could skip frames and leave it stale. */}
+          <Physics gravity={[0, -9.81, 0]} timeStep="vary">
             <World />
             <Player />
             <NPCs />

@@ -13,7 +13,7 @@ const btn =
   'rounded px-2 py-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white';
 
 /**
- * Full-screen map (M). SVG in world units (x → x, z → y, north up). Click a district or blip
+ * Full-screen map (N). SVG in world units (x → x, z → y, north up). Click a district or blip
  * to set a waypoint, click open ground to drop a marker; the legend lists everything with
  * waypoint and fast-travel buttons for keyboard users.
  */
@@ -65,7 +65,7 @@ export default function FullMap() {
   };
 
   return (
-    <OverlayShell title="Map" hotkey="M" onClose={close}>
+    <OverlayShell title="Map" hotkey="N" onClose={close}>
       <div className="mx-auto flex max-w-6xl flex-col gap-5 lg:flex-row">
         <div className="relative aspect-square w-full max-w-[min(100%,76dvh)] shrink-0 self-center overflow-hidden rounded-xl border border-white/10 bg-[#120f1b] lg:self-start">
           <svg

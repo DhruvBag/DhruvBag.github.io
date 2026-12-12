@@ -34,7 +34,7 @@ function AppIcon({ icon, color }: { icon: string; color: string }) {
   );
 }
 
-/** Phone (P / tap ↑): contacts, résumé, map, settings and a selfie camera. */
+/** Phone (M or P): contacts, résumé, map, settings and a selfie camera. */
 export default function Phone() {
   const data = usePortfolio();
   const { theme, profile, contact } = data;

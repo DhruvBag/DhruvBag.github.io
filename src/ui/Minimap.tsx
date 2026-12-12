@@ -242,7 +242,7 @@ export function Minimap() {
         style={{ width: size, height: size }}
         className="cursor-pointer rounded-full"
         role="img"
-        aria-label="Minimap. Click a blip to set a waypoint, or click to open the full map (M)."
+        aria-label="Minimap. Click a blip to set a waypoint, or click to open the full map (N)."
       />
     </div>
   );

@@ -358,8 +358,8 @@
   "loadingScreen": {
     "artwork": ["/images/loading-1.jpg"],
     "tips": [
-      "Tip: Press M to open the map.",
-      "Tip: Press the up arrow to open your phone.",
+      "Tip: Press N to open the map.",
+      "Tip: Press M to open your phone.",
       "Tip: Look for collectibles hidden around the city.",
       "Tip: Head to The Docks to see what Dhruv has built.",
       "Tip: Press Tab to see Dhruv's stats."
@@ -369,7 +369,7 @@
     "missionPassedText": "MISSION PASSED",
     "missionPassedSubtext": "+1 Respect",
     "recruiterModeLabel": "Skip to simple view",
-    "controlsHint": "WASD / Arrows to move · Shift to run · E to interact · M map · ↑ phone"
+    "controlsHint": "WASD / Arrows to move · Shift to run · E to interact · N map · M phone"
   },
   "world": {
     "spawnPoint": [0, 0, 10],

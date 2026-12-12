@@ -83,9 +83,10 @@ export function MissionMarker({ mission, completed, inRange }: Props) {
     if (e.delta > CLICK_DRAG_TOLERANCE) return;
     const state = useGameStore.getState();
     if (selectInputLocked(state)) return;
-    // Close enough: open it. Far away: route there instead.
-    if (distanceXZ(playerRuntime.position, mission.position) > TAP_RANGE)
-      setMissionWaypoint(mission);
+    // Close enough on foot: open it. Far away, or in the car (missions need you on foot,
+    // like the E key): route there instead.
+    const far = distanceXZ(playerRuntime.position, mission.position) > TAP_RANGE;
+    if (far || state.drivingVehicleId !== null) setMissionWaypoint(mission);
     else state.openMission(mission.id);
   };
   const onOver = (e: ThreeEvent<PointerEvent>) => {

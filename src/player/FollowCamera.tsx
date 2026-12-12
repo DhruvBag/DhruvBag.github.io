@@ -5,6 +5,7 @@ import { Vector3 } from 'three';
 import { playerRuntime, selectInputLocked, useGameStore } from '../store/useGameStore';
 import { angleDelta, damp } from '../utils/coords';
 import { vehicleRuntime } from '../vehicles/vehicleRuntime';
+import { readMoveInput } from '../utils/input';
 
 const CAM = {
   height: 1.5, // look-at point above the feet
@@ -123,10 +124,13 @@ export function FollowCamera({ playerCollider }: Props) {
       t.z += (pz - t.z) * k;
     }
 
-    // Swing behind the player after a while without manual orbiting.
+    // Swing behind the player after a while without manual orbiting. Not while walking
+    // backwards on foot: input is camera-relative, so turning the camera would keep
+    // flipping "back" and the player would run in circles.
     const delay = CAM.recenterDelay + (0.5 - CAM.recenterDelay) * d;
     const idle = state.clock.elapsedTime - lastDrag.current > delay;
-    if (idle && playerRuntime.speed > 1) {
+    const backpedalling = !drivingNow && readMoveInput().y < -0.1;
+    if (idle && playerRuntime.speed > 1 && !backpedalling) {
       const lambda = CAM.recenterLambda + (3.5 - CAM.recenterLambda) * d;
       playerRuntime.cameraYaw +=
         angleDelta(playerRuntime.cameraYaw, playerRuntime.yaw) * damp(lambda, dt);

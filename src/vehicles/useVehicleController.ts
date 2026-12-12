@@ -117,7 +117,10 @@ export function useVehicleController({
 
     if (driving && store.teleportTo) {
       const [tx, ty, tz] = store.teleportTo;
-      rb.setNextKinematicTranslation({ x: tx, y: ty + CAR.centerY + 0.1, z: tz });
+      const target = { x: tx, y: ty + CAR.centerY + 0.1, z: tz };
+      rb.setTranslation(target, true); // immediate, so a frame without a physics step can't undo it
+      rb.setNextKinematicTranslation(target);
+      vehicleRuntime.positions.set(id, { x: tx, z: tz });
       s.vx = s.vz = s.vy = 0;
       store.clearTeleport();
       return;

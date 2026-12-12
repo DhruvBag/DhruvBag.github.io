@@ -95,11 +95,15 @@ export function useCharacterController({ body, collider, visual }: Refs) {
     const { teleportTo, clearTeleport } = state;
     const inputLocked = selectInputLocked(state);
     if (teleportTo) {
-      rb.setNextKinematicTranslation({
+      const target = {
         x: teleportTo[0],
         y: teleportTo[1] + PLAYER_FOOT_OFFSET + 0.1,
         z: teleportTo[2],
-      });
+      };
+      // Move now, not just "next step": if another frame runs before physics steps, it would
+      // read the old position and overwrite a next-translation-only teleport.
+      rb.setTranslation(target, true);
+      rb.setNextKinematicTranslation(target);
       velocity.current = { x: 0, y: 0, z: 0 };
       clearTeleport();
       return;

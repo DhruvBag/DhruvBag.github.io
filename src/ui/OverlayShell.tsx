@@ -5,7 +5,7 @@ import { useDialogFocus } from './useDialogFocus';
 
 interface Props {
   title: string;
-  /** Key hint shown next to the close button, e.g. "M". */
+  /** Key hint shown next to the close button, e.g. "N". */
   hotkey?: string;
   onClose: () => void;
   children: ReactNode;

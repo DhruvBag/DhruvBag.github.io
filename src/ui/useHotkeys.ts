@@ -2,15 +2,13 @@ import { useEffect, useRef } from 'react';
 import { selectInputLocked, useGameStore } from '../store/useGameStore';
 import { usePortfolio } from '../store/usePortfolioStore';
 import { cycleStation, playableStations } from '../audio/stations';
-import { isDown, onKeyPress, onKeyRelease } from '../utils/input';
-
-const PHONE_TAP_MS = 180;
-const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowDown'];
+import { onKeyPress } from '../utils/input';
 
 /**
  * One place that decides what each global key does, given what's open.
  * Esc: close mission → close overlay → leave selfie → pause.
- * M map · Tab stats · P / tap ↑ phone (holding ↑ walks forward) · Q / R radio.
+ * N map · Tab stats · M / P phone · Q / R radio. The arrow keys only ever move (↑ used to
+ * open the phone on a short tap, which fired while feathering the throttle in the car).
  */
 export function useHotkeys() {
   const { radio } = usePortfolio();
@@ -28,7 +26,7 @@ export function useHotkeys() {
 
     const togglePhone = () => {
       const s = get();
-      if (!s || s.activeMissionId || s.travelTo) return;
+      if (!s || s.activeMissionId || s.travelTo || s.dialogue) return;
       if (s.overlay === 'none' || s.overlay === 'phone') s.toggleOverlay('phone');
     };
 
@@ -56,9 +54,9 @@ export function useHotkeys() {
         else if (s.selfie) s.setSelfie(false);
         else s.setOverlay('pause');
       }),
-      onKeyPress('KeyM', () => {
+      onKeyPress('KeyN', () => {
         const s = get();
-        if (!s || s.activeMissionId || s.travelTo) return;
+        if (!s || s.activeMissionId || s.travelTo || s.dialogue) return;
         if (s.overlay === 'map') s.setOverlay('none');
         else if (s.overlay === 'none' || s.overlay === 'phone') s.setOverlay('map');
       }),
@@ -70,12 +68,10 @@ export function useHotkeys() {
           s.toggleOverlay('stats');
         }
       }),
+      onKeyPress('KeyM', togglePhone),
       onKeyPress('KeyP', togglePhone),
       onKeyPress('KeyQ', () => cycleRadio(-1)),
       onKeyPress('KeyR', () => cycleRadio(1)),
-      onKeyRelease('ArrowUp', (_e, held) => {
-        if (held < PHONE_TAP_MS && !isDown(...MOVE_KEYS)) togglePhone();
-      }),
     ];
     return () => offs.forEach((off) => off());
   }, []);

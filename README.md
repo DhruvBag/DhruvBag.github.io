@@ -34,7 +34,7 @@ The repo's `.npmrc` pins the public npm registry, so installs work even if your 
 | Move / run / jump                 | WASD or arrows · Shift · Space                                         | Joystick (left) · RUN · JUMP             |
 | Look around                       | Drag · mouse wheel to zoom                                             | Drag the right side                      |
 | Interact (missions, NPCs, car)    | E                                                                      | Tap the prompt                           |
-| Map / stats / phone / pause       | M · Tab · P or tap ↑ · Esc                                             | Tap minimap · menu button · phone button |
+| Map / stats / phone / pause       | N · Tab · M or P · Esc                                                 | Tap minimap · menu button · phone button |
 | Car                               | E to enter/exit · W/S throttle and brake · A/D steer · Space handbrake | Joystick · BRAKE · EXIT                  |
 | Radio                             | Q / R                                                                  | —                                        |
 | Debug position overlay (dev only) | `` ` ``                                                                | —                                        |
